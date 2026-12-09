@@ -33,6 +33,18 @@
     }
     .app { max-width: 960px; margin: 0 auto; }
 
+    .login-box {
+      max-width: 420px;
+      margin: 48px auto;
+      background: var(--surface);
+      border: 1px solid #e2e8f0;
+      border-radius: 18px;
+      padding: 24px;
+      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.08);
+    }
+    .login-box h2 { margin: 0 0 6px; color: var(--primary); }
+    .login-box p { margin: 0 0 16px; color: var(--muted); font-size: 0.9rem; }
+
     .topbar {
       background: linear-gradient(135deg, var(--primary) 0%, #1e293b 100%);
       color: #fff;
@@ -48,6 +60,7 @@
     }
     .topbar h1 { margin: 0; font-size: 1.45rem; letter-spacing: -0.02em; }
     .topbar p { margin: 4px 0 0; font-size: 0.88rem; color: #cbd5e1; }
+    .topbar-right { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
     .mes-box {
       background: rgba(255,255,255,0.12);
       padding: 10px 14px;
@@ -67,19 +80,29 @@
       width: auto;
     }
 
-    .aviso-dia1 {
-      background: var(--amber-bg);
-      border: 1px solid #f59e0b;
-      color: #78350f;
-      padding: 10px 14px;
-      border-radius: 12px;
-      font-size: 0.88rem;
-      font-weight: 600;
+    .aviso-obligatorio {
+      background: var(--red-bg);
+      border: 2px solid var(--red);
+      color: #7f1d1d;
+      padding: 14px 16px;
+      border-radius: 14px;
+      font-size: 0.92rem;
+      font-weight: 700;
       margin-bottom: 14px;
       display: none;
     }
+    .aviso-bloqueo-cupo {
+      background: var(--amber-bg);
+      border: 1px solid #f59e0b;
+      color: #78350f;
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-top: 10px;
+      display: none;
+    }
 
-    /* Hojas / Pestañas */
     .tabs {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
@@ -143,7 +166,7 @@
       color: var(--text);
     }
     input:focus, select:focus { outline: 2px solid var(--accent); border-color: var(--accent); }
-    input[disabled] { background: var(--surface-alt); color: var(--muted); font-weight: 600; }
+    input[disabled], button[disabled] { background: var(--surface-alt); color: var(--muted); cursor: not-allowed; opacity: 0.75; }
 
     button.btn {
       background: var(--primary);
@@ -156,14 +179,14 @@
       cursor: pointer;
       width: 100%;
     }
-    button.btn:hover { background: var(--primary-2); }
+    button.btn:hover:not([disabled]) { background: var(--primary-2); }
     button.btn-sm { padding: 9px 12px; font-size: 0.84rem; width: auto; }
     button.btn-muted { background: #475569; }
-    button.btn-muted:hover { background: #334155; }
+    button.btn-muted:hover:not([disabled]) { background: #334155; }
     button.btn-danger { background: #b91c1c; }
-    button.btn-danger:hover { background: #991b1b; }
+    button.btn-danger:hover:not([disabled]) { background: #991b1b; }
     button.btn-green { background: var(--green); }
-    button.btn-green:hover { background: #166534; }
+    button.btn-green:hover:not([disabled]) { background: #166534; }
 
     .cupo-banner {
       background: linear-gradient(135deg, #eff6ff 0%, #f0fdf4 100%);
@@ -251,26 +274,42 @@
   </style>
 </head>
 <body>
-<div class="app">
-  <!-- Encabezado General -->
+<!-- Pantalla de Acceso Privado -->
+<div id="pantallaLogin" class="login-box">
+  <h2>Acceso Privado</h2>
+  <p>Finanzas Felipe &amp; Paola — Inicia sesión para ver y guardar tus datos.</p>
+  <label for="loginEmail">Correo electrónico</label>
+  <input type="email" id="loginEmail" placeholder="correo@ejemplo.com" autocomplete="username" />
+  <label for="loginPassword">Contraseña</label>
+  <input type="password" id="loginPassword" placeholder="Tu contraseña" autocomplete="current-password" />
+  <div style="margin-top:16px;">
+    <button type="button" class="btn" onclick="iniciarSesion()">Entrar</button>
+  </div>
+  <div id="loginError" style="color:var(--red); font-size:0.85rem; font-weight:600; margin-top:10px;"></div>
+</div>
+
+<!-- Aplicación Principal -->
+<div id="appPrivada" class="app" style="display:none;">
   <div class="topbar">
     <div>
       <h1>Finanzas Felipe &amp; Paola</h1>
       <p>Ingresos base: <strong>$5.600.000 COP</strong> (Felipe $3.500.000 · Paola $2.100.000)</p>
     </div>
-    <div class="mes-box">
-      <div>
-        <label for="mesSelector">Mes de trabajo</label><br/>
-        <input type="month" id="mesSelector" />
+    <div class="topbar-right">
+      <div class="mes-box">
+        <div>
+          <label for="mesSelector">Mes de trabajo</label><br/>
+          <input type="month" id="mesSelector" />
+        </div>
       </div>
+      <button type="button" class="btn btn-sm btn-muted" onclick="cerrarSesion()">Salir</button>
     </div>
   </div>
 
-  <div id="avisoDia1" class="aviso-dia1">
-    Hoy es día 1 del mes: recuerda registrar el <strong>Cupo Disponible del Mes</strong> en la hoja de Registro.
+  <div id="avisoObligatorio" class="aviso-obligatorio">
+    OBLIGATORIO: Debes asignar el Cupo del Mes antes de registrar gastos o abonos. Solo podrás asignarlo una vez y quedará bloqueado hasta el día 1 del mes siguiente.
   </div>
 
-  <!-- Navegación por Hojas -->
   <div class="tabs" role="tablist">
     <button class="tab-btn active" onclick="abrirHoja('registro', this)">1. Registro</button>
     <button class="tab-btn" onclick="abrirHoja('historial', this)">2. Historial</button>
@@ -291,13 +330,14 @@
 
       <div class="row" style="margin-top:12px; align-items:end;">
         <div>
-          <label for="inputCupo">Registrar Cupo del Mes ($ COP)</label>
+          <label for="inputCupo">Asignar Cupo del Mes ($ COP — única vez por mes)</label>
           <input type="text" inputmode="numeric" class="money-input" id="inputCupo" placeholder="Ej: 4.500.000" />
         </div>
         <div style="flex:0 0 180px;">
-          <button class="btn" onclick="guardarCupo()">Guardar Cupo</button>
+          <button class="btn" id="btnGuardarCupo" onclick="guardarCupo()">Guardar Cupo</button>
         </div>
       </div>
+      <div id="avisoBloqueoCupo" class="aviso-bloqueo-cupo"></div>
     </div>
 
     <div class="card">
@@ -356,7 +396,7 @@
       </select>
 
       <div style="margin-top:14px;">
-        <button class="btn btn-green" onclick="registrarGasto()">Guardar Registro</button>
+        <button class="btn btn-green" id="btnGuardarGasto" onclick="registrarGasto()">Guardar Registro</button>
       </div>
     </div>
 
@@ -375,13 +415,13 @@
           <input type="text" id="notaCarroInput" placeholder="Ej: Prima o extra" />
         </div>
         <div style="flex:0 0 160px;">
-          <button type="button" class="btn" onclick="registrarAbonoCarro()">Abonar al Carro</button>
+          <button type="button" class="btn" id="btnAbonarCarro" onclick="registrarAbonoCarro()">Abonar al Carro</button>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- HOJA 2: HISTORIAL DE REGISTROS -->
+  <!-- HOJA 2: HISTORIAL -->
   <section id="hoja-historial" class="sheet">
     <div class="card">
       <h2>
@@ -442,7 +482,7 @@
     </div>
   </section>
 
-  <!-- HOJA 4: ANÁLISIS DE GASTOS MENSUALES -->
+  <!-- HOJA 4: ANÁLISIS MENSUAL -->
   <section id="hoja-analisis" class="sheet">
     <div class="card">
       <h2>Indicadores del Mes y Comparativo</h2>
@@ -479,35 +519,47 @@
 
 <script type="module">
   import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+  import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
   import { getDatabase, ref, set, push, onValue, remove } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
 
-  // =========================================================
-  // REEMPLAZA ESTO CON TU FIREBASE CONFIG REAL DE FIREBASE
   const firebaseConfig = {
-  apiKey: "AIzaSyCM7Y5nh9p8OBOw7zhA__KahIbK-SYzLXo",
-  authDomain: "finanzas-felipe-paola.firebaseapp.com",
-  databaseURL: "https://finanzas-felipe-paola-default-rtdb.firebaseio.com",
-  projectId: "finanzas-felipe-paola",
-  storageBucket: "finanzas-felipe-paola.firebasestorage.app",
-  messagingSenderId: "328629450097",
-  appId: "1:328629450097:web:c0541873253485831572d0",
-  measurementId: "G-BZMKL39GTX"
+    apiKey: "AIzaSyCM7Y5nh9p8OBOw7zhA__KahIbK-SYzLXo",
+    authDomain: "finanzas-felipe-paola.firebaseapp.com",
+    databaseURL: "https://finanzas-felipe-paola-default-rtdb.firebaseio.com",
+    projectId: "finanzas-felipe-paola",
+    storageBucket: "finanzas-felipe-paola.firebasestorage.app",
+    messagingSenderId: "328629450097",
+    appId: "1:328629450097:web:c0541873253485831572d0",
+    measurementId: "G-BZMKL39GTX"
   };
-  // =========================================================
 
   const app = initializeApp(firebaseConfig);
+  const auth = getAuth(app);
   const db = getDatabase(app);
 
-  // Subcategorías organizadas por categoría
+  window.iniciarSesion = async () => {
+    const email = document.getElementById("loginEmail").value.trim();
+    const pass = document.getElementById("loginPassword").value;
+    const errEl = document.getElementById("loginError");
+    errEl.textContent = "";
+    try {
+      await signInWithEmailAndPassword(auth, email, pass);
+    } catch (e) {
+      errEl.textContent = "Correo o contraseña incorrectos.";
+    }
+  };
+
+  window.cerrarSesion = () => signOut(auth);
+
   const basePorCategoria = {
     CREDITO: [
       "CREDITO HIPOTECARIO FELIPE",
       "CREDITO HIPOTECARIO PAOLA",
-      "CREDITO 9 MLL",
-      "CREDITO 6 MLL",
-      "CREDITO 2 MLL",
-      "CREDITO 20 MLL",
-      "CREDITO TARJETA ALKOSTO"
+      "CREDITO DE 9 MLL",
+      "CREDITO DE 6 MLL",
+      "CREDITO DE 2 MLL",
+      "CREDITO DE 20 MLL",
+      "CREDITO DE TARJETA ALKOSTO"
     ],
     APARTAMENTO: [
       "ADMINISTRACIÓN FELIPE",
@@ -515,37 +567,34 @@
       "LUZ",
       "AGUA",
       "GAS",
-      "INTERNET",     
+      "INTERNET",
       "MERCADO"
     ],
     PERSONAL: [
+      "PLAN COMPLEMENTARIO PAOLA",
       "CUOTA CANAPRO FELIPE",
       "CUOTA CANAPRO PAOLA",
-      "PLAN COMPLEMENTARIO PAOLA",
       "PLAN CELULAR FELIPE",
       "PLAN CELULAR PAOLA",
       "CUOTA MUTUAL PAOLA",
       "ODONTOLOGÍA FELIPE",
-      "Gastos Hormiga"
+      "GASTOS HORMIGA"
     ]
   };
 
-  // --- Utilidades de formato COP y miles ---
   function limpiarNumero(texto) {
     const digits = String(texto || "").replace(/\D/g, "");
     return digits ? Number(digits) : 0;
   }
 
   function formatearMiles(num) {
-    const n = Number(num || 0);
-    return n.toLocaleString("es-CO", { maximumFractionDigits: 0 });
+    return Number(num || 0).toLocaleString("es-CO", { maximumFractionDigits: 0 });
   }
 
   function formatoCOP(num) {
     return "$" + formatearMiles(num);
   }
 
-  // Formateo automático al digitar (1000 -> 1.000)
   function activarInputsMiles() {
     document.querySelectorAll(".money-input").forEach((inp) => {
       if (inp.value && !inp.dataset.init) {
@@ -560,7 +609,6 @@
     });
   }
 
-  // --- Navegación por hojas ---
   window.abrirHoja = (nombre, btn) => {
     document.querySelectorAll(".sheet").forEach((s) => s.classList.remove("active"));
     document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
@@ -568,7 +616,6 @@
     if (btn) btn.classList.add("active");
   };
 
-  // --- Fecha y Mes ---
   const hoy = new Date();
   const mesSelector = document.getElementById("mesSelector");
   const fechaInput = document.getElementById("fecha");
@@ -583,35 +630,74 @@
   fechaInput.addEventListener("change", actualizarPreviewFecha);
   actualizarPreviewFecha();
 
-  function verificarAvisoDia1() {
-    const mes = mesSelector.value;
-    const tieneCupo = todosMeses[mes] && Number(todosMeses[mes].cupoInicial || 0) > 0;
-    const esDia1 = hoy.getDate() === 1;
-    document.getElementById("avisoDia1").style.display = (esDia1 || !tieneCupo) ? "block" : "none";
+  function siguienteMesTexto(yyyyMm) {
+    const [y, m] = yyyyMm.split("-").map(Number);
+    const next = new Date(y, m, 1);
+    return `${next.getFullYear()}-${String(next.getMonth() + 1).padStart(2, "0")}`;
   }
 
-  // --- Estado global sincronizado ---
   let catSubs = JSON.parse(JSON.stringify(basePorCategoria));
   let todosMeses = {};
   let creditosObj = {};
   let abonosCarroObj = {};
   let metaCarro = 30000000;
+  let listenersActivos = false;
 
-  // Escuchar subcategorías en Firebase
-  onValue(ref(db, "config/catSubs"), (snap) => {
-    const data = snap.val();
-    if (!data) {
-      set(ref(db, "config/catSubs"), basePorCategoria);
-      catSubs = JSON.parse(JSON.stringify(basePorCategoria));
+  function iniciarListenersDatos() {
+    if (listenersActivos) return;
+    listenersActivos = true;
+
+    onValue(ref(db, "config/catSubs"), (snap) => {
+      const data = snap.val();
+      if (!data) {
+        set(ref(db, "config/catSubs"), basePorCategoria);
+        catSubs = JSON.parse(JSON.stringify(basePorCategoria));
+      } else {
+        catSubs = {
+          CREDITO: data.CREDITO || [...basePorCategoria.CREDITO],
+          APARTAMENTO: data.APARTAMENTO || [...basePorCategoria.APARTAMENTO],
+          PERSONAL: data.PERSONAL || [...basePorCategoria.PERSONAL]
+        };
+      }
+      poblarSubcategorias();
+    });
+
+    onValue(ref(db, "creditos"), (snap) => {
+      creditosObj = snap.val() || {};
+      renderTodo();
+    });
+
+    onValue(ref(db, "carro/abonos"), (snap) => {
+      abonosCarroObj = snap.val() || {};
+      renderTodo();
+    });
+
+    onValue(ref(db, "carro/meta"), (snap) => {
+      if (snap.val()) {
+        metaCarro = Number(snap.val());
+        document.getElementById("metaCarroInput").value = formatearMiles(metaCarro);
+      }
+      renderTodo();
+    });
+
+    onValue(ref(db, "meses"), (snap) => {
+      todosMeses = snap.val() || {};
+      renderTodo();
+    });
+  }
+
+  onAuthStateChanged(auth, (user) => {
+    if (user) {
+      document.getElementById("pantallaLogin").style.display = "none";
+      document.getElementById("appPrivada").style.display = "block";
+      iniciarListenersDatos();
     } else {
-      catSubs = {
-        CREDITO: data.CREDITO || [...basePorCategoria.CREDITO],
-        APARTAMENTO: data.APARTAMENTO || [...basePorCategoria.APARTAMENTO],
-        PERSONAL: data.PERSONAL || [...basePorCategoria.PERSONAL]
-      };
+      document.getElementById("pantallaLogin").style.display = "block";
+      document.getElementById("appPrivada").style.display = "none";
     }
-    poblarSubcategorias();
   });
+
+  mesSelector.addEventListener("change", () => renderTodo());
 
   function obtenerOpcionesSubcategoria(categoria) {
     if (!categoria) return [];
@@ -622,9 +708,7 @@
     return lista;
   }
 
-  window.alCambiarCategoria = () => {
-    poblarSubcategorias();
-  };
+  window.alCambiarCategoria = () => poblarSubcategorias();
 
   function poblarSubcategorias() {
     const cat = document.getElementById("categoria").value;
@@ -653,55 +737,40 @@
 
   window.eliminarSubcategoria = () => {
     const cat = document.getElementById("categoria").value;
-    const sel = document.getElementById("subcategoria");
-    const elegida = sel.value;
+    const elegida = document.getElementById("subcategoria").value;
     if (!cat || !elegida) return alert("Selecciona la categoría y la subcategoría a eliminar.");
     if (!confirm(`¿Eliminar "${elegida}"?`)) return;
     const restantes = (catSubs[cat] || []).filter((x) => x !== elegida);
     set(ref(db, `config/catSubs/${cat}`), restantes);
   };
 
-  // Escuchar créditos
-  onValue(ref(db, "creditos"), (snap) => {
-    creditosObj = snap.val() || {};
-    renderTodo();
-  });
-
-  // Escuchar abonos carro y meta
-  onValue(ref(db, "carro/abonos"), (snap) => {
-    abonosCarroObj = snap.val() || {};
-    renderTodo();
-  });
-
-  onValue(ref(db, "carro/meta"), (snap) => {
-    if (snap.val()) {
-      metaCarro = Number(snap.val());
-      document.getElementById("metaCarroInput").value = formatearMiles(metaCarro);
-    }
-    renderTodo();
-  });
-
-  // Escuchar todos los meses
-  onValue(ref(db, "meses"), (snap) => {
-    todosMeses = snap.val() || {};
-    verificarAvisoDia1();
-    renderTodo();
-  });
-
-  mesSelector.addEventListener("change", () => {
-    verificarAvisoDia1();
-    renderTodo();
-  });
-
-  // --- Acciones de Cupo y Gastos ---
   window.guardarCupo = () => {
+    const mes = mesSelector.value;
+    const mesObj = todosMeses[mes] || {};
+    if (Number(mesObj.cupoInicial || 0) > 0) {
+      return alert(`El cupo de ${mes} ya fue asignado y está bloqueado hasta el día 1 de ${siguienteMesTexto(mes)}.`);
+    }
     const valor = limpiarNumero(document.getElementById("inputCupo").value);
     if (valor <= 0) return alert("Ingresa un cupo válido mayor a 0.");
-    set(ref(db, `meses/${mesSelector.value}/cupoInicial`), valor);
+    set(ref(db, `meses/${mes}/cupoInicial`), valor);
     document.getElementById("inputCupo").value = "";
   };
 
+  function validarCupoAsignado(mes) {
+    const cupo = Number((todosMeses[mes] && todosMeses[mes].cupoInicial) || 0);
+    if (cupo <= 0) {
+      alert(`OBLIGATORIO: Primero debes asignar el Cupo del Mes para ${mes} (solo una vez por mes).`);
+      window.abrirHoja("registro", document.querySelector(".tab-btn"));
+      document.getElementById("inputCupo").focus();
+      return false;
+    }
+    return true;
+  }
+
   window.registrarGasto = () => {
+    const mes = mesSelector.value;
+    if (!validarCupoAsignado(mes)) return;
+
     const responsable = document.getElementById("responsable").value;
     const fechaISO = document.getElementById("fecha").value;
     const valor = limpiarNumero(document.getElementById("valorGasto").value);
@@ -727,7 +796,7 @@
       creditoNombre: creditoObj ? creditoObj.nombre : ""
     };
 
-    push(ref(db, `meses/${mesSelector.value}/gastos`), gasto);
+    push(ref(db, `meses/${mes}/gastos`), gasto);
 
     if (creditoId && creditoObj) {
       const nuevoAbonado = Number(creditoObj.abonado || 0) + valor;
@@ -751,16 +820,11 @@
     remove(ref(db, `meses/${mes}/gastos/${id}`));
   };
 
-  // --- Acciones de Créditos ---
   window.crearCredito = () => {
     const nombre = document.getElementById("nombreCredito").value.trim();
     const total = limpiarNumero(document.getElementById("totalCredito").value);
     if (!nombre || total <= 0) return alert("Ingresa el nombre del crédito y su valor total.");
-    push(ref(db, "creditos"), {
-      nombre,
-      valorTotal: total,
-      abonado: 0
-    });
+    push(ref(db, "creditos"), { nombre, valorTotal: total, abonado: 0 });
     document.getElementById("nombreCredito").value = "";
     document.getElementById("totalCredito").value = "";
   };
@@ -771,16 +835,13 @@
     }
   };
 
-  // --- Acciones del Carro ---
   window.registrarAbonoCarro = () => {
+    const mes = mesSelector.value;
+    if (!validarCupoAsignado(mes)) return;
     const valor = limpiarNumero(document.getElementById("abonoCarroInput").value);
     const nota = document.getElementById("notaCarroInput").value.trim() || "Abono adicional";
     if (valor <= 0) return alert("Ingresa un valor de abono válido.");
-    push(ref(db, "carro/abonos"), {
-      mes: mesSelector.value,
-      valor,
-      nota
-    });
+    push(ref(db, "carro/abonos"), { mes, valor, nota });
     document.getElementById("abonoCarroInput").value = "";
     document.getElementById("notaCarroInput").value = "";
   };
@@ -799,7 +860,6 @@
     }
   };
 
-  // --- Renderizado General ---
   function totalGastadoDe(mesObj) {
     if (!mesObj || !mesObj.gastos) return 0;
     return Object.values(mesObj.gastos).reduce((acc, g) => acc + Number(g.valor || 0), 0);
@@ -809,12 +869,39 @@
     const mes = mesSelector.value;
     const mesObj = todosMeses[mes] || {};
     const cupoInicial = Number(mesObj.cupoInicial || 0);
+    const cupoBloqueado = cupoInicial > 0;
+
+    const avisoObl = document.getElementById("avisoObligatorio");
+    const inputCupo = document.getElementById("inputCupo");
+    const btnCupo = document.getElementById("btnGuardarCupo");
+    const avisoBloqueo = document.getElementById("avisoBloqueoCupo");
+    const btnGasto = document.getElementById("btnGuardarGasto");
+    const btnCarro = document.getElementById("btnAbonarCarro");
+
+    if (!cupoBloqueado) {
+      avisoObl.style.display = "block";
+      avisoObl.textContent = `OBLIGATORIO (Día 1 / Mes ${mes}): Debes asignar el Cupo del Mes antes de operar. Solo podrás asignarlo una vez hasta el 1 de ${siguienteMesTexto(mes)}.`;
+      inputCupo.disabled = false;
+      btnCupo.disabled = false;
+      avisoBloqueo.style.display = "none";
+      btnGasto.disabled = true;
+      btnCarro.disabled = true;
+    } else {
+      avisoObl.style.display = "none";
+      inputCupo.disabled = true;
+      inputCupo.value = "";
+      btnCupo.disabled = true;
+      avisoBloqueo.style.display = "block";
+      avisoBloqueo.textContent = `Cupo de ${mes} asignado (${formatoCOP(cupoInicial)}) y bloqueado. Se habilitará una nueva asignación el día 1 de ${siguienteMesTexto(mes)}.`;
+      btnGasto.disabled = false;
+      btnCarro.disabled = false;
+    }
+
     const gastosObj = mesObj.gastos || {};
     const entries = Object.entries(gastosObj).reverse();
     const gastado = entries.reduce((acc, [, g]) => acc + Number(g.valor || 0), 0);
     const restante = cupoInicial - gastado;
 
-    // Cupo y Balance
     const cupoEl = document.getElementById("cupoRestante");
     cupoEl.textContent = formatoCOP(restante);
     cupoEl.className = "monto-xl " + (restante >= 0 ? "pos" : "neg");
@@ -830,7 +917,6 @@
       chip.className = "chip chip-neg";
     }
 
-    // Select de créditos en formulario
     const credEntries = Object.entries(creditosObj);
     const deudaSel = document.getElementById("deudaPagoSelect");
     const prevCredVal = deudaSel.value;
@@ -841,7 +927,6 @@
       }).join("");
     if (creditosObj[prevCredVal]) deudaSel.value = prevCredVal;
 
-    // Lista de Créditos
     const listaCred = document.getElementById("listaCreditos");
     if (credEntries.length === 0) {
       listaCred.innerHTML = "<p style='color:var(--muted);'>Aún no has registrado créditos.</p>";
@@ -864,13 +949,11 @@
       }).join("");
     }
 
-    // Sobrantes positivos de todos los meses + abonos extra del carro
     let sobrantesMeses = 0;
     const mesesConPositivo = [];
-    Object.entries(todosMeses).forEach(([claveMes, mData]) => {
+    Object.values(todosMeses).forEach((mData) => {
       const cIni = Number(mData.cupoInicial || 0);
-      const gMes = totalGastadoDe(mData);
-      const bal = cIni - gMes;
+      const bal = cIni - totalGastadoDe(mData);
       if (cIni > 0 && bal > 0) {
         sobrantesMeses += bal;
         mesesConPositivo.push(bal);
@@ -902,7 +985,7 @@
       proyEl.innerHTML =
         `Al ritmo promedio de <strong>${formatoCOP(promAhorro)}/mes</strong> en balances positivos, te faltan ~<strong>${mesesRest} mes(es)</strong> (estimado: <strong>${fechaEst}</strong>).`;
     } else {
-      proyEl.innerHTML = "Registra un cupo mensual y cierra meses con balance positivo para estimar la fecha exacta.";
+      proyEl.innerHTML = "Asigna un cupo mensual y cierra meses con balance positivo para estimar la fecha exacta.";
     }
 
     const listaAbonosEl = document.getElementById("listaAbonosCarro");
@@ -918,7 +1001,6 @@
           </div>
         `).join("");
 
-    // Hoja 2: Historial
     const filtroResp = document.getElementById("filtroResponsable").value;
     const filtrados = entries.filter(([, g]) => filtroResp === "TODOS" || g.responsable === filtroResp);
     const histEl = document.getElementById("historialLista");
@@ -942,7 +1024,6 @@
       `).join("");
     }
 
-    // Hoja 4: Análisis Mensual
     document.getElementById("kpiGastadoMes").textContent = formatoCOP(gastado);
     document.getElementById("kpiBalanceMes").textContent =
       (restante >= 0 ? "Balance Positivo: " : "Balance Negativo: ") + formatoCOP(Math.abs(restante));
@@ -964,7 +1045,6 @@
     compEl.className = "kpi-val " + (diff <= 0 ? "pos" : "neg");
     document.getElementById("kpiMesAnteriorDetalle").textContent = `Mes anterior (${clavePrev}): ${formatoCOP(gastadoPrev)}`;
 
-    // Gráfica por categoría
     const porCat = {};
     entries.forEach(([, g]) => {
       porCat[g.categoria] = (porCat[g.categoria] || 0) + Number(g.valor || 0);
@@ -985,7 +1065,6 @@
       }).join("");
     }
 
-    // Gráfica comparativo mes a mes
     const mesesOrdenados = Object.keys(todosMeses).sort();
     const grafMesEl = document.getElementById("graficaMeses");
     if (mesesOrdenados.length === 0) {
