@@ -3,188 +3,478 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>||| FINANZAS |||</title>
+  <title>Finanzas Felipe & Paola</title>
   <style>
     :root {
-      --primary: #1e3a8a;
-      --primary-light: #eff6ff;
-      --bg: #f3f4f6;
-      --card: #ffffff;
-      --text: #1f2937;
-      --muted: #6b7280;
+      --bg: #eef2f6;
+      --surface: #ffffff;
+      --surface-alt: #f8fafc;
+      --primary: #0f4c81;
+      --primary-2: #1d6fa5;
+      --accent: #0ea5e9;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #cbd5e1;
       --green: #15803d;
       --green-bg: #dcfce7;
       --red: #b91c1c;
       --red-bg: #fee2e2;
       --amber: #b45309;
       --amber-bg: #fef3c7;
+      --radius: 14px;
     }
-    body { font-family: system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); margin: 0; padding: 16px; }
-    .container { max-width: 780px; margin: 0 auto; }
-    .card { background: var(--card); border-radius: 14px; padding: 18px; margin-bottom: 16px; box-shadow: 0 2px 8px rgba(0,0,0,0.07); }
-    h1, h2, h3 { margin-top: 0; color: var(--primary); }
-    .cupo-box { text-align: center; padding: 14px; border-radius: 12px; background: var(--primary-light); margin-top: 12px; }
-    .monto-grande { font-size: 2rem; font-weight: 800; margin: 6px 0; }
-    .positivo { color: var(--green); }
-    .negativo { color: var(--red); }
-    .balance-pill { display: inline-block; padding: 4px 12px; border-radius: 999px; font-size: 0.85rem; font-weight: 700; margin-top: 6px; }
-    .pill-pos { background: var(--green-bg); color: var(--green); }
-    .pill-neg { background: var(--red-bg); color: var(--red); }
-    label { display: block; font-weight: 600; margin: 10px 0 4px; font-size: 0.9rem; }
-    input, select, button { width: 100%; padding: 10px; border-radius: 8px; border: 1px solid #d1d5db; font-size: 0.98rem; box-sizing: border-box; }
-    button { background: var(--primary); color: white; font-weight: 700; border: none; margin-top: 12px; cursor: pointer; }
-    button:hover { opacity: 0.92; }
-    .btn-sec { background: #4b5563; margin-top: 0; font-size: 0.85rem; padding: 9px; }
-    .btn-del { background: #991b1b; margin-top: 0; font-size: 0.85rem; padding: 9px; }
-    .row { display: flex; gap: 10px; flex-wrap: wrap; }
-    .row > * { flex: 1 1 200px; }
-    .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; margin-top: 10px; }
-    .mini-box { background: #f9fafb; border: 1px solid #e5e7eb; border-radius: 10px; padding: 12px; }
-    .mini-box.hormiga { background: var(--amber-bg); border-color: #fcd34d; }
-    .mini-title { font-size: 0.8rem; color: var(--muted); font-weight: 700; text-transform: uppercase; }
-    .mini-val { font-size: 1.3rem; font-weight: 800; margin-top: 4px; }
-    .bar-row { margin: 8px 0; }
-    .bar-label { display: flex; justify-content: space-between; font-size: 0.88rem; margin-bottom: 3px; }
-    .bar-track { height: 8px; background: #e5e7eb; border-radius: 999px; overflow: hidden; }
-    .bar-fill { height: 100%; background: var(--primary); }
-    .gasto-item, .deuda-item { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid #e5e7eb; gap: 10px; }
-    .badge { font-size: 0.74rem; padding: 2px 8px; border-radius: 999px; background: #e0e7ff; color: var(--primary); font-weight: 700; }
-    .badge-deuda { background: #ede9fe; color: #5b21b6; }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      background: radial-gradient(circle at top right, #dbeafe 0%, var(--bg) 55%);
+      color: var(--text);
+      padding: 16px;
+    }
+    .app { max-width: 960px; margin: 0 auto; }
+
+    .topbar {
+      background: linear-gradient(135deg, var(--primary) 0%, #1e293b 100%);
+      color: #fff;
+      border-radius: 18px;
+      padding: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      box-shadow: 0 10px 25px rgba(15, 76, 129, 0.18);
+      margin-bottom: 14px;
+    }
+    .topbar h1 { margin: 0; font-size: 1.45rem; letter-spacing: -0.02em; }
+    .topbar p { margin: 4px 0 0; font-size: 0.88rem; color: #cbd5e1; }
+    .mes-box {
+      background: rgba(255,255,255,0.12);
+      padding: 10px 14px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .mes-box label { font-size: 0.8rem; color: #e2e8f0; margin: 0; }
+    .mes-box input[type="month"] {
+      background: #fff;
+      color: var(--text);
+      border: none;
+      padding: 6px 10px;
+      border-radius: 8px;
+      font-weight: 700;
+      width: auto;
+    }
+
+    .aviso-dia1 {
+      background: var(--amber-bg);
+      border: 1px solid #f59e0b;
+      color: #78350f;
+      padding: 10px 14px;
+      border-radius: 12px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      margin-bottom: 14px;
+      display: none;
+    }
+
+    /* Hojas / Pestañas */
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    @media (max-width: 640px) {
+      .tabs { grid-template-columns: repeat(2, 1fr); }
+    }
+    .tab-btn {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 10px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+    }
+    .tab-btn:hover { border-color: var(--primary-2); transform: translateY(-1px); }
+    .tab-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+      box-shadow: 0 6px 16px rgba(15, 76, 129, 0.25);
+    }
+
+    .sheet { display: none; }
+    .sheet.active { display: block; }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid #e2e8f0;
+      border-radius: var(--radius);
+      padding: 18px;
+      margin-bottom: 16px;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
+    }
+    .card h2 {
+      margin: 0 0 12px;
+      font-size: 1.12rem;
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .row { display: flex; gap: 12px; flex-wrap: wrap; }
+    .row > * { flex: 1 1 190px; }
+
+    label { display: block; font-weight: 600; font-size: 0.85rem; margin: 10px 0 4px; color: #334155; }
+    input, select {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 0.96rem;
+      background: #fff;
+      color: var(--text);
+    }
+    input:focus, select:focus { outline: 2px solid var(--accent); border-color: var(--accent); }
+    input[disabled] { background: var(--surface-alt); color: var(--muted); font-weight: 600; }
+
+    button.btn {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      padding: 11px 14px;
+      font-weight: 700;
+      font-size: 0.94rem;
+      cursor: pointer;
+      width: 100%;
+    }
+    button.btn:hover { background: var(--primary-2); }
+    button.btn-sm { padding: 9px 12px; font-size: 0.84rem; width: auto; }
+    button.btn-muted { background: #475569; }
+    button.btn-muted:hover { background: #334155; }
+    button.btn-danger { background: #b91c1c; }
+    button.btn-danger:hover { background: #991b1b; }
+    button.btn-green { background: var(--green); }
+    button.btn-green:hover { background: #166534; }
+
+    .cupo-banner {
+      background: linear-gradient(135deg, #eff6ff 0%, #f0fdf4 100%);
+      border: 1px solid #bfdbfe;
+      border-radius: 14px;
+      padding: 16px;
+      text-align: center;
+      margin-top: 12px;
+    }
+    .monto-xl { font-size: 2.05rem; font-weight: 800; margin: 4px 0; }
+    .pos { color: var(--green); }
+    .neg { color: var(--red); }
+    .chip {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin-top: 6px;
+    }
+    .chip-pos { background: var(--green-bg); color: var(--green); }
+    .chip-neg { background: var(--red-bg); color: var(--red); }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 12px;
+    }
+    .kpi {
+      background: var(--surface-alt);
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 14px;
+    }
+    .kpi.warn { background: var(--amber-bg); border-color: #fcd34d; }
+    .kpi.carro { background: #ecfeff; border-color: #67e8f9; }
+    .kpi-label { font-size: 0.76rem; text-transform: uppercase; font-weight: 700; color: var(--muted); }
+    .kpi-val { font-size: 1.35rem; font-weight: 800; margin-top: 4px; }
+
+    .item-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 0;
+      border-bottom: 1px solid #e2e8f0;
+    }
+    .item-row:last-child { border-bottom: none; }
+    .tag {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: #e0e7ff;
+      color: var(--primary);
+      margin-left: 4px;
+    }
+    .tag-deuda { background: #ede9fe; color: #5b21b6; }
+
+    .progress-wrap {
+      height: 10px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 8px;
+    }
+    .progress-bar {
+      height: 100%;
+      background: linear-gradient(90deg, var(--primary), var(--accent));
+      transition: width 0.25s ease;
+    }
+
+    .chart-box {
+      background: var(--surface-alt);
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 12px;
+      margin-top: 10px;
+    }
+    .bar-item { margin: 10px 0; }
+    .bar-head { display: flex; justify-content: space-between; font-size: 0.88rem; margin-bottom: 4px; }
+    .bar-bg { height: 10px; background: #e2e8f0; border-radius: 999px; overflow: hidden; }
+    .bar-fg { height: 100%; background: var(--primary-2); border-radius: 999px; }
   </style>
 </head>
 <body>
-<div class="container">
-  <h1> FINANZAS </h1>
-
-  <!-- 1. Cupo Mensual y Balance -->
-  <div class="card">
-    <div class="row">
-      <div>
-        <label>Mes activo</label>
-        <input type="month" id="mesActual" />
-      </div>
-      <div>
-        <label>Ingreso Base Pareja</label>
-        <input type="text" value="$5.600.000 COP (F: $3.5M | P: $2.1M)" disabled />
-      </div>
+<div class="app">
+  <!-- Encabezado General -->
+  <div class="topbar">
+    <div>
+      <h1>Finanzas Felipe &amp; Paola</h1>
+      <p>Ingresos base: <strong>$5.600.000 COP</strong> (Felipe $3.500.000 · Paola $2.100.000)</p>
     </div>
-
-    <div class="cupo-box">
-      <div>Cupo Disponible Restante</div>
-      <div id="cupoRestante" class="monto-grande positivo">$0</div>
-      <small id="detalleCupo">Cupo inicial: $0 | Gastado: $0</small><br/>
-      <span id="estadoBalance" class="balance-pill pill-pos">Balance Positivo a favor</span>
-    </div>
-
-    <div class="row" style="margin-top: 12px;">
-      <input type="number" id="inputCupoInicial" placeholder="Cupo del mes (ej: 4500000)" />
-      <button onclick="guardarCupo()" style="margin-top:0;">Fijar Cupo del Mes</button>
+    <div class="mes-box">
+      <div>
+        <label for="mesSelector">Mes de trabajo</label><br/>
+        <input type="month" id="mesSelector" />
+      </div>
     </div>
   </div>
 
-  <!-- 2. Formulario de Registro de Gastos -->
-  <div class="card">
-    <h2>Registrar Gasto</h2>
-    <div class="row">
-      <div>
-        <label>Responsable</label>
-        <select id="responsable">
-          <option value="FELIPE">FELIPE</option>
-          <option value="PAOLA">PAOLA</option>
+  <div id="avisoDia1" class="aviso-dia1">
+    Hoy es día 1 del mes: recuerda registrar el <strong>Cupo Disponible del Mes</strong> en la hoja de Registro.
+  </div>
+
+  <!-- Navegación por Hojas -->
+  <div class="tabs" role="tablist">
+    <button class="tab-btn active" onclick="abrirHoja('registro', this)">1. Registro</button>
+    <button class="tab-btn" onclick="abrirHoja('historial', this)">2. Historial</button>
+    <button class="tab-btn" onclick="abrirHoja('creditos', this)">3. Avance Créditos</button>
+    <button class="tab-btn" onclick="abrirHoja('analisis', this)">4. Análisis Mensual</button>
+  </div>
+
+  <!-- HOJA 1: REGISTRO -->
+  <section id="hoja-registro" class="sheet active">
+    <div class="card">
+      <h2>Cupo Mensual y Balance</h2>
+      <div class="cupo-banner">
+        <div style="font-size:0.85rem; color:var(--muted); font-weight:700;">CUPO DISPONIBLE RESTANTE</div>
+        <div id="cupoRestante" class="monto-xl pos">$0</div>
+        <div id="cupoDetalle" style="font-size:0.88rem;">Cupo inicial: $0 · Gastado: $0</div>
+        <span id="balanceChip" class="chip chip-pos">Balance Positivo a favor</span>
+      </div>
+
+      <div class="row" style="margin-top:12px; align-items:end;">
+        <div>
+          <label for="inputCupo">Registrar Cupo del Mes ($ COP)</label>
+          <input type="text" inputmode="numeric" class="money-input" id="inputCupo" placeholder="Ej: 4.500.000" />
+        </div>
+        <div style="flex:0 0 180px;">
+          <button class="btn" onclick="guardarCupo()">Guardar Cupo</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Formulario de Gastos</h2>
+      <div class="row">
+        <div>
+          <label for="responsable">Responsable</label>
+          <select id="responsable">
+            <option value="FELIPE">FELIPE</option>
+            <option value="PAOLA">PAOLA</option>
+          </select>
+        </div>
+        <div>
+          <label for="fecha">Fecha (DD/MM/YYYY)</label>
+          <input type="date" id="fecha" />
+          <small id="fechaFormatoPreview" style="color:var(--muted);"></small>
+        </div>
+        <div>
+          <label for="valorGasto">Valor ($ COP)</label>
+          <input type="text" inputmode="numeric" class="money-input" id="valorGasto" placeholder="Ej: 1.000" />
+        </div>
+      </div>
+
+      <div class="row">
+        <div>
+          <label for="categoria">Categoría</label>
+          <select id="categoria" onchange="alCambiarCategoria()">
+            <option value="">SELECCIONE</option>
+            <option value="CREDITO">CREDITO</option>
+            <option value="APARTAMENTO">APARTAMENTO</option>
+            <option value="PERSONAL">PERSONAL</option>
+          </select>
+        </div>
+        <div>
+          <label for="subcategoria">Subcategoría</label>
+          <select id="subcategoria">
+            <option value="">SELECCIONE</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="row" style="margin-top:10px; align-items:end;">
+        <div>
+          <label for="nuevaSub">Agregar o eliminar subcategoría (en la categoría elegida)</label>
+          <input type="text" id="nuevaSub" placeholder="Ej: CREDITO VEHICULO o ASEO" />
+        </div>
+        <div style="display:flex; gap:8px; flex:0 0 auto;">
+          <button type="button" class="btn btn-sm btn-muted" onclick="agregarSubcategoria()">+ Agregar</button>
+          <button type="button" class="btn btn-sm btn-danger" onclick="eliminarSubcategoria()">Eliminar</button>
+        </div>
+      </div>
+
+      <label for="deudaPagoSelect">¿Es pago/abono de un crédito registrado? (reduce su saldo pendiente)</label>
+      <select id="deudaPagoSelect">
+        <option value="">No aplica / gasto general</option>
+      </select>
+
+      <div style="margin-top:14px;">
+        <button class="btn btn-green" onclick="registrarGasto()">Guardar Registro</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Abono Adicional para el Carro (Meta 2027)</h2>
+      <p style="margin:0 0 10px; font-size:0.88rem; color:var(--muted);">
+        El fondo del carro suma automáticamente los <strong>balances positivos sobrantes de cada mes</strong> más los <strong>abonos adicionales</strong> que registres aquí.
+      </p>
+      <div class="row" style="align-items:end;">
+        <div>
+          <label for="abonoCarroInput">Valor abono adicional carro ($ COP)</label>
+          <input type="text" inputmode="numeric" class="money-input" id="abonoCarroInput" placeholder="Ej: 500.000" />
+        </div>
+        <div>
+          <label for="notaCarroInput">Nota (opcional)</label>
+          <input type="text" id="notaCarroInput" placeholder="Ej: Prima o extra" />
+        </div>
+        <div style="flex:0 0 160px;">
+          <button type="button" class="btn" onclick="registrarAbonoCarro()">Abonar al Carro</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOJA 2: HISTORIAL DE REGISTROS -->
+  <section id="hoja-historial" class="sheet">
+    <div class="card">
+      <h2>
+        <span>Historial de Registros</span>
+        <select id="filtroResponsable" onchange="renderTodo()" style="width:auto; padding:6px 10px; font-size:0.85rem;">
+          <option value="TODOS">Todos (Felipe y Paola)</option>
+          <option value="FELIPE">Solo FELIPE</option>
+          <option value="PAOLA">Solo PAOLA</option>
         </select>
-      </div>
-      <div>
-        <label>Fecha</label>
-        <input type="date" id="fecha" />
+      </h2>
+      <div id="historialLista">Cargando registros...</div>
+    </div>
+  </section>
+
+  <!-- HOJA 3: AVANCE DE CRÉDITOS Y FONDO CARRO -->
+  <section id="hoja-creditos" class="sheet">
+    <div class="card">
+      <h2>Registrar Crédito / Deuda</h2>
+      <div class="row" style="align-items:end;">
+        <div>
+          <label for="nombreCredito">Nombre del crédito o deuda</label>
+          <input type="text" id="nombreCredito" placeholder="Ej: CREDITO HIPOTECARIO FELIPE" />
+        </div>
+        <div>
+          <label for="totalCredito">Valor total de la deuda ($ COP)</label>
+          <input type="text" inputmode="numeric" class="money-input" id="totalCredito" placeholder="Ej: 85.000.000" />
+        </div>
+        <div style="flex:0 0 170px;">
+          <button type="button" class="btn" onclick="crearCredito()">Crear Crédito</button>
+        </div>
       </div>
     </div>
 
-    <div class="row">
-      <div>
-        <label>Valor ($ COP)</label>
-        <input type="number" id="valor" placeholder="Ej: 85000" />
-      </div>
-      <div>
-        <label>Categoría</label>
-        <select id="categoria">
-          <option value="CREDITO">CREDITO</option>
-          <option value="APARTAMENTO">APARTAMENTO</option>
-          <option value="PERSONAL">PERSONAL</option>
-        </select>
-      </div>
+    <div class="card">
+      <h2>Avance de Créditos (Saldo Pendiente hasta $0)</h2>
+      <div id="listaCreditos">Aún no has registrado créditos.</div>
     </div>
 
-    <label>Subcategoría</label>
-    <select id="subcategoria"></select>
-
-    <div class="row" style="margin-top: 8px;">
-      <input type="text" id="nuevaSub" placeholder="Nueva subcategoría..." />
-      <button type="button" class="btn-sec" onclick="agregarSubcategoria()">+ Agregar</button>
-      <button type="button" class="btn-del" onclick="eliminarSubcategoria()">Eliminar</button>
-    </div>
-
-    <label>Vincular abono a deuda (opcional)</label>
-    <select id="deudaSelect">
-      <option value="">-- No es abono a deuda registrada --</option>
-    </select>
-
-    <button onclick="registrarGasto()">Guardar Gasto</button>
-  </div>
-
-  <!-- 3. Dashboard de Estadísticas y Comparación -->
-  <div class="card">
-    <h2>Dashboard y Análisis</h2>
-    <div class="stats-grid">
-      <div class="mini-box hormiga">
-        <div class="mini-title">Monitor Gastos Hormiga</div>
-        <div id="hormigaTotal" class="mini-val">$0</div>
-        <small id="hormigaPct">0% del gasto del mes</small>
+    <div class="card">
+      <h2>Fondo Acumulado Carro Usado 2027</h2>
+      <div class="kpi-grid">
+        <div class="kpi carro">
+          <div class="kpi-label">Total Acumulado Carro</div>
+          <div id="carroTotalAcumulado" class="kpi-val pos">$0</div>
+          <small id="carroDesglose">Sobrantes meses: $0 · Abonos extra: $0</small>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">Meta Carro ($ COP)</div>
+          <input type="text" inputmode="numeric" class="money-input" id="metaCarroInput" value="30.000.000" onchange="guardarMetaCarro()" style="margin-top:6px;" />
+          <small id="carroFaltante">Faltan: $30.000.000</small>
+        </div>
       </div>
-      <div class="mini-box">
-        <div class="mini-title">Comparación vs Mes Anterior</div>
-        <div id="compMes" class="mini-val">$0</div>
-        <small id="compDetalle">Sin datos del mes anterior</small>
+      <div class="progress-wrap">
+        <div id="carroBarra" class="progress-bar" style="width:0%;"></div>
       </div>
+      <div id="carroProyeccionTxt" style="margin-top:10px; font-size:0.9rem; color:#334155;"></div>
+      <div id="listaAbonosCarro" style="margin-top:12px;"></div>
     </div>
+  </section>
 
-    <h3 style="margin-top:16px;">Top Categorías del Mes</h3>
-    <div id="topCategorias"></div>
-  </div>
-
-  <!-- 4. Seguimiento de Deudas -->
-  <div class="card">
-    <h2>Seguimiento de Deudas (Saldo Pendiente)</h2>
-    <div class="row">
-      <input type="text" id="nombreDeuda" placeholder="Nombre de la deuda (ej: Crédito Hipotecario)" />
-      <input type="number" id="montoDeuda" placeholder="Valor adeudado total ($ COP)" />
-      <button type="button" onclick="crearDeuda()" style="margin-top:0;">Agregar Deuda</button>
-    </div>
-    <div id="listaDeudas" style="margin-top: 12px;"></div>
-  </div>
-
-  <!-- 5. Proyección Carro Usado 2027 -->
-  <div class="card">
-    <h2>Proyección Ahorro Carro Usado (Meta 2027)</h2>
-    <div class="row">
-      <div>
-        <label>Meta estimada del carro ($ COP)</label>
-        <input type="number" id="metaCarro" value="30000000" onchange="guardarMetaCarro()" />
-      </div>
-      <div>
-        <label>Ahorro mensual promedio (balances positivos)</label>
-        <input type="text" id="ahorroPromedioTxt" value="$0" disabled />
+  <!-- HOJA 4: ANÁLISIS DE GASTOS MENSUALES -->
+  <section id="hoja-analisis" class="sheet">
+    <div class="card">
+      <h2>Indicadores del Mes y Comparativo</h2>
+      <div class="kpi-grid">
+        <div class="kpi">
+          <div class="kpi-label">Total Gastado en el Mes</div>
+          <div id="kpiGastadoMes" class="kpi-val">$0</div>
+          <small id="kpiBalanceMes">Balance: $0</small>
+        </div>
+        <div class="kpi warn">
+          <div class="kpi-label">Gastos Hormiga</div>
+          <div id="kpiHormigaValor" class="kpi-val">$0</div>
+          <small id="kpiHormigaPct">0% del gasto mensual</small>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">Comparativo vs Mes Anterior</div>
+          <div id="kpiComparativo" class="kpi-val">$0</div>
+          <small id="kpiMesAnteriorDetalle">Mes anterior: $0</small>
+        </div>
       </div>
     </div>
-    <div id="proyeccionCarro" class="cupo-box" style="margin-top: 12px; text-align:left;">
-      Calculando proyección...
-    </div>
-  </div>
 
-  <!-- 6. Gastos del Mes -->
-  <div class="card">
-    <h2>Movimientos del Mes</h2>
-    <div id="listaGastos">Cargando datos...</div>
-  </div>
+    <div class="card">
+      <h2>Gráfica: Gastos por Categoría</h2>
+      <div id="graficaCategorias" class="chart-box">Sin datos este mes.</div>
+    </div>
+
+    <div class="card">
+      <h2>Gráfica: Comparativo Mes a Mes</h2>
+      <div id="graficaMeses" class="chart-box">Sin historial mensual aún.</div>
+    </div>
+  </section>
 </div>
 
 <script type="module">
@@ -208,310 +498,514 @@
   const app = initializeApp(firebaseConfig);
   const db = getDatabase(app);
 
-  const subcategoriasBase = [
-    "CREDITO HIPOTECARIO FELIPE", "CREDITO HIPOTECARIO PAOLA", "ADMINISTRACIÓN FELIPE","ADMINISTRACIÓN PAOLA",
-    "LUZ", "AGUA", "GAS", "INTERNET", "CUOTA CANAPRO FELIPE", "CUOTA CANAPRO PAOLA",
-    "PLAN CELULAR FELIPE","PLAN CELULAR PAOLA", "CUOTA MUTUAL PAOLA", "CREDITO 9 MLL", "CREDITO 6 MLL", "CREDITO 2 MLL", "CREDITO 20 MLL",
-    "PLAN COMPLEMENTARIO PAOLA", "MERCADO", "ODONTOLOGÍA ANDRES", "TARJETA ALKOSTO", "Gastos Hormiga"
-  ];
+  // Subcategorías organizadas por categoría
+  const basePorCategoria = {
+    CREDITO: [
+      "CREDITO HIPOTECARIO FELIPE",
+      "CREDITO HIPOTECARIO PAOLA",
+      "CREDITO 9 MLL",
+      "CREDITO 6 MLL",
+      "CREDITO 2 MLL",
+      "CREDITO 20 MLL",
+      "CREDITO TARJETA ALKOSTO"
+    ],
+    APARTAMENTO: [
+      "ADMINISTRACIÓN FELIPE",
+      "ADMINISTRACIÓN PAOLA",
+      "LUZ",
+      "AGUA",
+      "GAS",
+      "INTERNET",     
+      "MERCADO"
+    ],
+    PERSONAL: [
+      "CUOTA CANAPRO FELIPE",
+      "CUOTA CANAPRO PAOLA",
+      "PLAN COMPLEMENTARIO PAOLA",
+      "PLAN CELULAR FELIPE",
+      "PLAN CELULAR PAOLA",
+      "CUOTA MUTUAL PAOLA",
+      "ODONTOLOGÍA FELIPE",
+      "Gastos Hormiga"
+    ]
+  };
 
-  const formatoCOP = (n) => "$" + Number(n || 0).toLocaleString("es-CO");
+  // --- Utilidades de formato COP y miles ---
+  function limpiarNumero(texto) {
+    const digits = String(texto || "").replace(/\D/g, "");
+    return digits ? Number(digits) : 0;
+  }
 
+  function formatearMiles(num) {
+    const n = Number(num || 0);
+    return n.toLocaleString("es-CO", { maximumFractionDigits: 0 });
+  }
+
+  function formatoCOP(num) {
+    return "$" + formatearMiles(num);
+  }
+
+  // Formateo automático al digitar (1000 -> 1.000)
+  function activarInputsMiles() {
+    document.querySelectorAll(".money-input").forEach((inp) => {
+      if (inp.value && !inp.dataset.init) {
+        const val = limpiarNumero(inp.value);
+        if (val > 0) inp.value = formatearMiles(val);
+        inp.dataset.init = "1";
+      }
+      inp.addEventListener("input", () => {
+        const num = limpiarNumero(inp.value);
+        inp.value = inp.value.trim() === "" ? "" : formatearMiles(num);
+      });
+    });
+  }
+
+  // --- Navegación por hojas ---
+  window.abrirHoja = (nombre, btn) => {
+    document.querySelectorAll(".sheet").forEach((s) => s.classList.remove("active"));
+    document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
+    document.getElementById(`hoja-${nombre}`).classList.add("active");
+    if (btn) btn.classList.add("active");
+  };
+
+  // --- Fecha y Mes ---
   const hoy = new Date();
-  const mesInput = document.getElementById("mesActual");
-  mesInput.value = hoy.toISOString().slice(0, 7);
-  document.getElementById("fecha").value = hoy.toISOString().slice(0, 10);
+  const mesSelector = document.getElementById("mesSelector");
+  const fechaInput = document.getElementById("fecha");
+  mesSelector.value = hoy.toISOString().slice(0, 7);
+  fechaInput.value = hoy.toISOString().slice(0, 10);
 
-  let cupoInicialActual = 0;
-  let totalGastadoActual = 0;
-  let gastosActualesObj = {};
-  let todosLosMesesData = {};
-  let deudasData = {};
-  let metaCarroActual = 30000000;
+  function actualizarPreviewFecha() {
+    if (!fechaInput.value) return;
+    const [y, m, d] = fechaInput.value.split("-");
+    document.getElementById("fechaFormatoPreview").textContent = `Formato: ${d}/${m}/${y}`;
+  }
+  fechaInput.addEventListener("change", actualizarPreviewFecha);
+  actualizarPreviewFecha();
 
-  // Subcategorías en tiempo real
-  const subRef = ref(db, "config/subcategorias");
-  onValue(subRef, (snap) => {
-    let lista = snap.val();
-    if (!lista) {
-      set(subRef, subcategoriasBase);
-      lista = subcategoriasBase;
+  function verificarAvisoDia1() {
+    const mes = mesSelector.value;
+    const tieneCupo = todosMeses[mes] && Number(todosMeses[mes].cupoInicial || 0) > 0;
+    const esDia1 = hoy.getDate() === 1;
+    document.getElementById("avisoDia1").style.display = (esDia1 || !tieneCupo) ? "block" : "none";
+  }
+
+  // --- Estado global sincronizado ---
+  let catSubs = JSON.parse(JSON.stringify(basePorCategoria));
+  let todosMeses = {};
+  let creditosObj = {};
+  let abonosCarroObj = {};
+  let metaCarro = 30000000;
+
+  // Escuchar subcategorías en Firebase
+  onValue(ref(db, "config/catSubs"), (snap) => {
+    const data = snap.val();
+    if (!data) {
+      set(ref(db, "config/catSubs"), basePorCategoria);
+      catSubs = JSON.parse(JSON.stringify(basePorCategoria));
+    } else {
+      catSubs = {
+        CREDITO: data.CREDITO || [...basePorCategoria.CREDITO],
+        APARTAMENTO: data.APARTAMENTO || [...basePorCategoria.APARTAMENTO],
+        PERSONAL: data.PERSONAL || [...basePorCategoria.PERSONAL]
+      };
     }
-    document.getElementById("subcategoria").innerHTML =
-      lista.map(s => `<option value="${s}">${s}</option>`).join("");
+    poblarSubcategorias();
   });
 
+  function obtenerOpcionesSubcategoria(categoria) {
+    if (!categoria) return [];
+    const lista = catSubs[categoria] || [];
+    if (categoria === "CREDITO") {
+      return lista.filter((item) => item.toUpperCase().includes("CREDITO"));
+    }
+    return lista;
+  }
+
+  window.alCambiarCategoria = () => {
+    poblarSubcategorias();
+  };
+
+  function poblarSubcategorias() {
+    const cat = document.getElementById("categoria").value;
+    const subSel = document.getElementById("subcategoria");
+    const opciones = obtenerOpcionesSubcategoria(cat);
+    subSel.innerHTML = `<option value="">SELECCIONE</option>` +
+      opciones.map((op) => `<option value="${op}">${op}</option>`).join("");
+    subSel.value = "";
+  }
+
   window.agregarSubcategoria = () => {
+    const cat = document.getElementById("categoria").value;
     const nueva = document.getElementById("nuevaSub").value.trim();
-    if (!nueva) return;
-    const opciones = Array.from(document.getElementById("subcategoria").options).map(o => o.value);
-    if (!opciones.includes(nueva)) {
-      opciones.push(nueva);
-      set(subRef, opciones);
+    if (!cat) return alert("Primero selecciona una Categoría.");
+    if (!nueva) return alert("Escribe el nombre de la subcategoría.");
+    if (cat === "CREDITO" && !nueva.toUpperCase().includes("CREDITO")) {
+      return alert("Para la categoría CREDITO, el nombre debe incluir la palabra CREDITO.");
+    }
+    const lista = catSubs[cat] || [];
+    if (!lista.includes(nueva)) {
+      lista.push(nueva);
+      set(ref(db, `config/catSubs/${cat}`), lista);
     }
     document.getElementById("nuevaSub").value = "";
   };
 
   window.eliminarSubcategoria = () => {
+    const cat = document.getElementById("categoria").value;
     const sel = document.getElementById("subcategoria");
-    if (!sel.value || !confirm(`¿Eliminar subcategoría "${sel.value}"?`)) return;
-    const restantes = Array.from(sel.options).map(o => o.value).filter(v => v !== sel.value);
-    set(subRef, restantes);
+    const elegida = sel.value;
+    if (!cat || !elegida) return alert("Selecciona la categoría y la subcategoría a eliminar.");
+    if (!confirm(`¿Eliminar "${elegida}"?`)) return;
+    const restantes = (catSubs[cat] || []).filter((x) => x !== elegida);
+    set(ref(db, `config/catSubs/${cat}`), restantes);
   };
 
-  // Deudas en tiempo real
-  onValue(ref(db, "deudas"), (snap) => {
-    deudasData = snap.val() || {};
-    renderDeudas();
+  // Escuchar créditos
+  onValue(ref(db, "creditos"), (snap) => {
+    creditosObj = snap.val() || {};
+    renderTodo();
   });
 
-  window.crearDeuda = () => {
-    const nombre = document.getElementById("nombreDeuda").value.trim();
-    const saldoInicial = Number(document.getElementById("montoDeuda").value);
-    if (!nombre || saldoInicial <= 0) return alert("Ingresa nombre y valor adeudado válido.");
-    push(ref(db, "deudas"), {
+  // Escuchar abonos carro y meta
+  onValue(ref(db, "carro/abonos"), (snap) => {
+    abonosCarroObj = snap.val() || {};
+    renderTodo();
+  });
+
+  onValue(ref(db, "carro/meta"), (snap) => {
+    if (snap.val()) {
+      metaCarro = Number(snap.val());
+      document.getElementById("metaCarroInput").value = formatearMiles(metaCarro);
+    }
+    renderTodo();
+  });
+
+  // Escuchar todos los meses
+  onValue(ref(db, "meses"), (snap) => {
+    todosMeses = snap.val() || {};
+    verificarAvisoDia1();
+    renderTodo();
+  });
+
+  mesSelector.addEventListener("change", () => {
+    verificarAvisoDia1();
+    renderTodo();
+  });
+
+  // --- Acciones de Cupo y Gastos ---
+  window.guardarCupo = () => {
+    const valor = limpiarNumero(document.getElementById("inputCupo").value);
+    if (valor <= 0) return alert("Ingresa un cupo válido mayor a 0.");
+    set(ref(db, `meses/${mesSelector.value}/cupoInicial`), valor);
+    document.getElementById("inputCupo").value = "";
+  };
+
+  window.registrarGasto = () => {
+    const responsable = document.getElementById("responsable").value;
+    const fechaISO = document.getElementById("fecha").value;
+    const valor = limpiarNumero(document.getElementById("valorGasto").value);
+    const categoria = document.getElementById("categoria").value;
+    const subcategoria = document.getElementById("subcategoria").value;
+    const creditoId = document.getElementById("deudaPagoSelect").value;
+
+    if (!fechaISO) return alert("Selecciona una fecha.");
+    if (valor <= 0) return alert("Ingresa un valor mayor a 0.");
+    if (!categoria) return alert("Selecciona una Categoría.");
+    if (!subcategoria) return alert("Selecciona una Subcategoría.");
+
+    const [yyyy, mm, dd] = fechaISO.split("-");
+    const creditoObj = creditoId ? creditosObj[creditoId] : null;
+
+    const gasto = {
+      responsable,
+      fecha: `${dd}/${mm}/${yyyy}`,
+      valor,
+      categoria,
+      subcategoria,
+      creditoId: creditoId || "",
+      creditoNombre: creditoObj ? creditoObj.nombre : ""
+    };
+
+    push(ref(db, `meses/${mesSelector.value}/gastos`), gasto);
+
+    if (creditoId && creditoObj) {
+      const nuevoAbonado = Number(creditoObj.abonado || 0) + valor;
+      set(ref(db, `creditos/${creditoId}/abonado`), nuevoAbonado);
+    }
+
+    document.getElementById("valorGasto").value = "";
+    document.getElementById("categoria").value = "";
+    poblarSubcategorias();
+    document.getElementById("deudaPagoSelect").value = "";
+  };
+
+  window.borrarGasto = (id) => {
+    const mes = mesSelector.value;
+    const g = (todosMeses[mes] && todosMeses[mes].gastos) ? todosMeses[mes].gastos[id] : null;
+    if (!g || !confirm("¿Eliminar este registro?")) return;
+    if (g.creditoId && creditosObj[g.creditoId]) {
+      const nuevoAbonado = Math.max(0, Number(creditosObj[g.creditoId].abonado || 0) - Number(g.valor || 0));
+      set(ref(db, `creditos/${g.creditoId}/abonado`), nuevoAbonado);
+    }
+    remove(ref(db, `meses/${mes}/gastos/${id}`));
+  };
+
+  // --- Acciones de Créditos ---
+  window.crearCredito = () => {
+    const nombre = document.getElementById("nombreCredito").value.trim();
+    const total = limpiarNumero(document.getElementById("totalCredito").value);
+    if (!nombre || total <= 0) return alert("Ingresa el nombre del crédito y su valor total.");
+    push(ref(db, "creditos"), {
       nombre,
-      saldoInicial,
+      valorTotal: total,
       abonado: 0
     });
-    document.getElementById("nombreDeuda").value = "";
-    document.getElementById("montoDeuda").value = "";
+    document.getElementById("nombreCredito").value = "";
+    document.getElementById("totalCredito").value = "";
   };
 
-  window.borrarDeuda = (id) => {
-    if (confirm("¿Eliminar esta deuda del seguimiento?")) {
-      remove(ref(db, `deudas/${id}`));
+  window.borrarCredito = (id) => {
+    if (confirm("¿Eliminar este crédito del seguimiento?")) {
+      remove(ref(db, `creditos/${id}`));
     }
   };
 
-  function renderDeudas() {
-    const entries = Object.entries(deudasData);
-    const selectEl = document.getElementById("deudaSelect");
-    const listaEl = document.getElementById("listaDeudas");
+  // --- Acciones del Carro ---
+  window.registrarAbonoCarro = () => {
+    const valor = limpiarNumero(document.getElementById("abonoCarroInput").value);
+    const nota = document.getElementById("notaCarroInput").value.trim() || "Abono adicional";
+    if (valor <= 0) return alert("Ingresa un valor de abono válido.");
+    push(ref(db, "carro/abonos"), {
+      mes: mesSelector.value,
+      valor,
+      nota
+    });
+    document.getElementById("abonoCarroInput").value = "";
+    document.getElementById("notaCarroInput").value = "";
+  };
 
-    selectEl.innerHTML = `<option value="">-- No es abono a deuda registrada --</option>` +
-      entries.map(([id, d]) => {
-        const pendiente = Math.max(0, Number(d.saldoInicial || 0) - Number(d.abonado || 0));
-        return `<option value="${id}">${d.nombre} (Pendiente: ${formatoCOP(pendiente)})</option>`;
-      }).join("");
-
-    if (entries.length === 0) {
-      listaEl.innerHTML = "<p>Aún no has agregado deudas para medir saldo pendiente.</p>";
-      return;
+  window.borrarAbonoCarro = (id) => {
+    if (confirm("¿Eliminar este abono adicional del carro?")) {
+      remove(ref(db, `carro/abonos/${id}`));
     }
-
-    listaEl.innerHTML = entries.map(([id, d]) => {
-      const inicial = Number(d.saldoInicial || 0);
-      const abonado = Number(d.abonado || 0);
-      const pendiente = Math.max(0, inicial - abonado);
-      const pct = inicial > 0 ? Math.min(100, Math.round((abonado / inicial) * 100)) : 0;
-      return `
-        <div class="deuda-item">
-          <div style="flex:1;">
-            <strong>${d.nombre}</strong> <span class="badge badge-deuda">${pct}% pagado</span><br/>
-            <small>Inicial: ${formatoCOP(inicial)} • Abonado: ${formatoCOP(abonado)} • <strong>Pendiente: ${formatoCOP(pendiente)}</strong></small>
-            <div class="bar-track" style="margin-top:6px;"><div class="bar-fill" style="width:${pct}%;"></div></div>
-          </div>
-          <button type="button" class="btn-del" onclick="borrarDeuda('${id}')" style="width:auto;">Borrar</button>
-        </div>
-      `;
-    }).join("");
-  }
-
-  // Meta Carro en tiempo real
-  onValue(ref(db, "config/metaCarro"), (snap) => {
-    if (snap.val()) {
-      metaCarroActual = Number(snap.val());
-      document.getElementById("metaCarro").value = metaCarroActual;
-    }
-    calcularProyeccionCarro();
-  });
+  };
 
   window.guardarMetaCarro = () => {
-    const val = Number(document.getElementById("metaCarro").value);
+    const val = limpiarNumero(document.getElementById("metaCarroInput").value);
     if (val > 0) {
-      set(ref(db, "config/metaCarro"), val);
+      metaCarro = val;
+      set(ref(db, "carro/meta"), val);
     }
   };
 
-  // Escuchar todos los meses para comparación y proyección 2027
-  onValue(ref(db, "meses"), (snap) => {
-    todosLosMesesData = snap.val() || {};
-    actualizarVistaCompleta();
-  });
-
-  function calcularGastadoMes(mesObj) {
+  // --- Renderizado General ---
+  function totalGastadoDe(mesObj) {
     if (!mesObj || !mesObj.gastos) return 0;
     return Object.values(mesObj.gastos).reduce((acc, g) => acc + Number(g.valor || 0), 0);
   }
 
-  function calcularProyeccionCarro() {
-    const balancesPositivos = [];
-    Object.values(todosLosMesesData).forEach((m) => {
-      const cupo = Number(m.cupoInicial || 0);
-      const gastado = calcularGastadoMes(m);
-      const balance = cupo - gastado;
-      if (cupo > 0 && balance > 0) balancesPositivos.push(balance);
-    });
+  function renderTodo() {
+    const mes = mesSelector.value;
+    const mesObj = todosMeses[mes] || {};
+    const cupoInicial = Number(mesObj.cupoInicial || 0);
+    const gastosObj = mesObj.gastos || {};
+    const entries = Object.entries(gastosObj).reverse();
+    const gastado = entries.reduce((acc, [, g]) => acc + Number(g.valor || 0), 0);
+    const restante = cupoInicial - gastado;
 
-    const promedio = balancesPositivos.length > 0
-      ? Math.round(balancesPositivos.reduce((a, b) => a + b, 0) / balancesPositivos.length)
-      : 0;
-
-    document.getElementById("ahorroPromedioTxt").value = formatoCOP(promedio);
-    const box = document.getElementById("proyeccionCarro");
-
-    if (promedio <= 0) {
-      box.innerHTML = `<strong>Meta 2027: ${formatoCOP(metaCarroActual)}</strong><br/>Aún no hay balances positivos registrados para proyectar el ahorro mensual.`;
-      return;
-    }
-
-    const mesesNecesarios = Math.ceil(metaCarroActual / promedio);
-    const fechaMeta = new Date(hoy.getFullYear(), hoy.getMonth() + mesesNecesarios, 1);
-    const etiquetaFecha = fechaMeta.toLocaleDateString("es-CO", { month: "long", year: "numeric" });
-
-    box.innerHTML = `
-      <strong>Meta estimada:</strong> ${formatoCOP(metaCarroActual)}<br/>
-      <strong>Ritmo actual:</strong> ${formatoCOP(promedio)}/mes (promedio de ${balancesPositivos.length} mes(es) con balance positivo)<br/>
-      <strong>Tiempo estimado:</strong> ~${mesesNecesarios} mes(es) — proyección aproximada para <strong>${etiquetaFecha}</strong>.
-    `;
-  }
-
-  function actualizarVistaCompleta() {
-    const mes = mesInput.value;
-    const mesObj = todosLosMesesData[mes] || {};
-    cupoInicialActual = Number(mesObj.cupoInicial || 0);
-    gastosActualesObj = mesObj.gastos || {};
-    const entries = Object.entries(gastosActualesObj).reverse();
-    totalGastadoActual = entries.reduce((acc, [, g]) => acc + Number(g.valor || 0), 0);
-
-    const restante = cupoInicialActual - totalGastadoActual;
+    // Cupo y Balance
     const cupoEl = document.getElementById("cupoRestante");
     cupoEl.textContent = formatoCOP(restante);
-    cupoEl.className = "monto-grande " + (restante >= 0 ? "positivo" : "negativo");
-    document.getElementById("detalleCupo").textContent =
-      `Cupo inicial: ${formatoCOP(cupoInicialActual)} | Gastado: ${formatoCOP(totalGastadoActual)}`;
+    cupoEl.className = "monto-xl " + (restante >= 0 ? "pos" : "neg");
+    document.getElementById("cupoDetalle").textContent =
+      `Cupo inicial: ${formatoCOP(cupoInicial)} · Gastado: ${formatoCOP(gastado)}`;
 
-    const pill = document.getElementById("estadoBalance");
+    const chip = document.getElementById("balanceChip");
     if (restante >= 0) {
-      pill.textContent = `Balance Positivo a favor: ${formatoCOP(restante)}`;
-      pill.className = "balance-pill pill-pos";
+      chip.textContent = `Balance Positivo a favor: ${formatoCOP(restante)}`;
+      chip.className = "chip chip-pos";
     } else {
-      pill.textContent = `Balance Negativo (excedido): ${formatoCOP(Math.abs(restante))}`;
-      pill.className = "balance-pill pill-neg";
+      chip.textContent = `Balance Negativo: ${formatoCOP(Math.abs(restante))}`;
+      chip.className = "chip chip-neg";
     }
 
-    // Monitor Gastos Hormiga
-    const totalHormiga = entries
-      .filter(([, g]) => (g.subcategoria || "").toLowerCase() === "gastos hormiga")
-      .reduce((acc, [, g]) => acc + Number(g.valor || 0), 0);
-    const pctHormiga = totalGastadoActual > 0 ? ((totalHormiga / totalGastadoActual) * 100).toFixed(1) : "0.0";
-    document.getElementById("hormigaTotal").textContent = formatoCOP(totalHormiga);
-    document.getElementById("hormigaPct").textContent = `${pctHormiga}% del gasto del mes`;
+    // Select de créditos en formulario
+    const credEntries = Object.entries(creditosObj);
+    const deudaSel = document.getElementById("deudaPagoSelect");
+    const prevCredVal = deudaSel.value;
+    deudaSel.innerHTML = `<option value="">No aplica / gasto general</option>` +
+      credEntries.map(([id, c]) => {
+        const pendiente = Math.max(0, Number(c.valorTotal || 0) - Number(c.abonado || 0));
+        return `<option value="${id}">${c.nombre} (Pendiente: ${formatoCOP(pendiente)})</option>`;
+      }).join("");
+    if (creditosObj[prevCredVal]) deudaSel.value = prevCredVal;
 
-    // Comparación con mes anterior
-    const [y, m] = mes.split("-").map(Number);
-    const prevDate = new Date(y, m - 2, 1);
-    const mesAnteriorClave = `${prevDate.getFullYear()}-${String(prevDate.getMonth() + 1).padStart(2, "0")}`;
-    const gastadoAnterior = calcularGastadoMes(todosLosMesesData[mesAnteriorClave]);
-    const diffMes = totalGastadoActual - gastadoAnterior;
-    const compEl = document.getElementById("compMes");
-    compEl.textContent = (diffMes >= 0 ? "+" : "-") + formatoCOP(Math.abs(diffMes));
-    compEl.className = "mini-val " + (diffMes <= 0 ? "positivo" : "negativo");
-    document.getElementById("compDetalle").textContent =
-      `Mes anterior (${mesAnteriorClave}): ${formatoCOP(gastadoAnterior)}`;
-
-    // Top categorías
-    const porCat = {};
-    entries.forEach(([, g]) => {
-      porCat[g.categoria] = (porCat[g.categoria] || 0) + Number(g.valor || 0);
-    });
-    const topEl = document.getElementById("topCategorias");
-    const catSorted = Object.entries(porCat).sort((a, b) => b[1] - a[1]);
-    if (catSorted.length === 0) {
-      topEl.innerHTML = "<p>Sin gastos para analizar este mes.</p>";
+    // Lista de Créditos
+    const listaCred = document.getElementById("listaCreditos");
+    if (credEntries.length === 0) {
+      listaCred.innerHTML = "<p style='color:var(--muted);'>Aún no has registrado créditos.</p>";
     } else {
-      topEl.innerHTML = catSorted.map(([cat, val]) => {
-        const pct = totalGastadoActual > 0 ? Math.round((val / totalGastadoActual) * 100) : 0;
+      listaCred.innerHTML = credEntries.map(([id, c]) => {
+        const total = Number(c.valorTotal || 0);
+        const abonado = Math.min(total, Number(c.abonado || 0));
+        const pendiente = Math.max(0, total - abonado);
+        const pct = total > 0 ? Math.min(100, Math.round((abonado / total) * 100)) : 0;
         return `
-          <div class="bar-row">
-            <div class="bar-label"><span><strong>${cat}</strong> (${pct}%)</span><span>${formatoCOP(val)}</span></div>
-            <div class="bar-track"><div class="bar-fill" style="width:${pct}%;"></div></div>
+          <div class="item-row">
+            <div style="flex:1;">
+              <strong>${c.nombre}</strong> <span class="tag tag-deuda">${pct}% pagado</span><br/>
+              <small>Total inicial: ${formatoCOP(total)} · Abonado: ${formatoCOP(abonado)} · <strong>Pendiente: ${formatoCOP(pendiente)}</strong></small>
+              <div class="progress-wrap"><div class="progress-bar" style="width:${pct}%;"></div></div>
+            </div>
+            <button type="button" class="btn btn-sm btn-danger" onclick="borrarCredito('${id}')">Borrar</button>
           </div>
         `;
       }).join("");
     }
 
-    // Lista de gastos
-    const listaEl = document.getElementById("listaGastos");
-    if (entries.length === 0) {
-      listaEl.innerHTML = "<p>Aún no hay gastos registrados este mes.</p>";
+    // Sobrantes positivos de todos los meses + abonos extra del carro
+    let sobrantesMeses = 0;
+    const mesesConPositivo = [];
+    Object.entries(todosMeses).forEach(([claveMes, mData]) => {
+      const cIni = Number(mData.cupoInicial || 0);
+      const gMes = totalGastadoDe(mData);
+      const bal = cIni - gMes;
+      if (cIni > 0 && bal > 0) {
+        sobrantesMeses += bal;
+        mesesConPositivo.push(bal);
+      }
+    });
+
+    const abonosEntries = Object.entries(abonosCarroObj).reverse();
+    const totalAbonosExtra = abonosEntries.reduce((acc, [, a]) => acc + Number(a.valor || 0), 0);
+    const totalCarro = sobrantesMeses + totalAbonosExtra;
+    const faltanteCarro = Math.max(0, metaCarro - totalCarro);
+    const pctCarro = metaCarro > 0 ? Math.min(100, Math.round((totalCarro / metaCarro) * 100)) : 0;
+
+    document.getElementById("carroTotalAcumulado").textContent = formatoCOP(totalCarro);
+    document.getElementById("carroDesglose").textContent =
+      `Sobrantes meses: ${formatoCOP(sobrantesMeses)} · Abonos extra: ${formatoCOP(totalAbonosExtra)}`;
+    document.getElementById("carroFaltante").textContent = `Faltan: ${formatoCOP(faltanteCarro)}`;
+    document.getElementById("carroBarra").style.width = `${pctCarro}%`;
+
+    const promAhorro = mesesConPositivo.length > 0
+      ? Math.round(mesesConPositivo.reduce((a, b) => a + b, 0) / mesesConPositivo.length)
+      : 0;
+    const proyEl = document.getElementById("carroProyeccionTxt");
+    if (faltanteCarro === 0) {
+      proyEl.innerHTML = "<strong>¡Meta alcanzada!</strong> Ya completaste el valor objetivo para el carro.";
+    } else if (promAhorro > 0) {
+      const mesesRest = Math.ceil(faltanteCarro / promAhorro);
+      const fechaEst = new Date(hoy.getFullYear(), hoy.getMonth() + mesesRest, 1)
+        .toLocaleDateString("es-CO", { month: "long", year: "numeric" });
+      proyEl.innerHTML =
+        `Al ritmo promedio de <strong>${formatoCOP(promAhorro)}/mes</strong> en balances positivos, te faltan ~<strong>${mesesRest} mes(es)</strong> (estimado: <strong>${fechaEst}</strong>).`;
     } else {
-      listaEl.innerHTML = entries.map(([id, g]) => `
-        <div class="gasto-item">
+      proyEl.innerHTML = "Registra un cupo mensual y cierra meses con balance positivo para estimar la fecha exacta.";
+    }
+
+    const listaAbonosEl = document.getElementById("listaAbonosCarro");
+    listaAbonosEl.innerHTML = abonosEntries.length === 0
+      ? "<small style='color:var(--muted);'>Sin abonos adicionales registrados aún.</small>"
+      : abonosEntries.map(([id, a]) => `
+          <div class="item-row">
+            <div><strong>${a.nota}</strong> <span class="tag">${a.mes}</span></div>
+            <div style="display:flex; align-items:center; gap:10px;">
+              <strong>+${formatoCOP(a.valor)}</strong>
+              <button type="button" class="btn btn-sm btn-danger" onclick="borrarAbonoCarro('${id}')">X</button>
+            </div>
+          </div>
+        `).join("");
+
+    // Hoja 2: Historial
+    const filtroResp = document.getElementById("filtroResponsable").value;
+    const filtrados = entries.filter(([, g]) => filtroResp === "TODOS" || g.responsable === filtroResp);
+    const histEl = document.getElementById("historialLista");
+    if (filtrados.length === 0) {
+      histEl.innerHTML = "<p style='color:var(--muted);'>No hay registros para este filtro en el mes seleccionado.</p>";
+    } else {
+      histEl.innerHTML = filtrados.map(([id, g]) => `
+        <div class="item-row">
           <div>
-            <strong>${g.subcategoria}</strong> <span class="badge">${g.responsable}</span>
-            ${g.deudaNombre ? `<span class="badge badge-deuda">Abono: ${g.deudaNombre}</span>` : ""}<br/>
-            <small>${g.fecha} • ${g.categoria}</small>
+            <strong>${g.subcategoria}</strong>
+            <span class="tag">${g.responsable}</span>
+            <span class="tag">${g.categoria}</span>
+            ${g.creditoNombre ? `<span class="tag tag-deuda">Abono: ${g.creditoNombre}</span>` : ""}<br/>
+            <small style="color:var(--muted);">${g.fecha}</small>
           </div>
           <div style="text-align:right;">
             <strong>${formatoCOP(g.valor)}</strong><br/>
-            <a href="#" onclick="borrarGasto('${id}'); return false;" style="color:#b91c1c; font-size:0.8rem;">Borrar</a>
+            <a href="#" onclick="borrarGasto('${id}'); return false;" style="color:var(--red); font-size:0.8rem; font-weight:600;">Eliminar</a>
           </div>
         </div>
       `).join("");
     }
 
-    calcularProyeccionCarro();
+    // Hoja 4: Análisis Mensual
+    document.getElementById("kpiGastadoMes").textContent = formatoCOP(gastado);
+    document.getElementById("kpiBalanceMes").textContent =
+      (restante >= 0 ? "Balance Positivo: " : "Balance Negativo: ") + formatoCOP(Math.abs(restante));
+
+    const hormigaTotal = entries
+      .filter(([, g]) => (g.subcategoria || "").toUpperCase() === "GASTOS HORMIGA")
+      .reduce((acc, [, g]) => acc + Number(g.valor || 0), 0);
+    const hormigaPct = gastado > 0 ? ((hormigaTotal / gastado) * 100).toFixed(1) : "0.0";
+    document.getElementById("kpiHormigaValor").textContent = formatoCOP(hormigaTotal);
+    document.getElementById("kpiHormigaPct").textContent = `${hormigaPct}% del gasto del mes`;
+
+    const [yy, mm] = mes.split("-").map(Number);
+    const prevDate = new Date(yy, mm - 2, 1);
+    const clavePrev = `${prevDate.getFullYear()}-${String(prevDate.getMonth() + 1).padStart(2, "0")}`;
+    const gastadoPrev = totalGastadoDe(todosMeses[clavePrev]);
+    const diff = gastado - gastadoPrev;
+    const compEl = document.getElementById("kpiComparativo");
+    compEl.textContent = (diff >= 0 ? "+" : "-") + formatoCOP(Math.abs(diff));
+    compEl.className = "kpi-val " + (diff <= 0 ? "pos" : "neg");
+    document.getElementById("kpiMesAnteriorDetalle").textContent = `Mes anterior (${clavePrev}): ${formatoCOP(gastadoPrev)}`;
+
+    // Gráfica por categoría
+    const porCat = {};
+    entries.forEach(([, g]) => {
+      porCat[g.categoria] = (porCat[g.categoria] || 0) + Number(g.valor || 0);
+    });
+    const catSorted = Object.entries(porCat).sort((a, b) => b[1] - a[1]);
+    const grafCatEl = document.getElementById("graficaCategorias");
+    if (catSorted.length === 0) {
+      grafCatEl.innerHTML = "Sin gastos registrados este mes.";
+    } else {
+      grafCatEl.innerHTML = catSorted.map(([cat, val]) => {
+        const pct = gastado > 0 ? Math.round((val / gastado) * 100) : 0;
+        return `
+          <div class="bar-item">
+            <div class="bar-head"><span><strong>${cat}</strong> (${pct}%)</span><strong>${formatoCOP(val)}</strong></div>
+            <div class="bar-bg"><div class="bar-fg" style="width:${pct}%;"></div></div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    // Gráfica comparativo mes a mes
+    const mesesOrdenados = Object.keys(todosMeses).sort();
+    const grafMesEl = document.getElementById("graficaMeses");
+    if (mesesOrdenados.length === 0) {
+      grafMesEl.innerHTML = "Sin historial mensual aún.";
+    } else {
+      const maxGasto = Math.max(1, ...mesesOrdenados.map((k) => totalGastadoDe(todosMeses[k])));
+      grafMesEl.innerHTML = mesesOrdenados.map((k) => {
+        const gM = totalGastadoDe(todosMeses[k]);
+        const pct = Math.round((gM / maxGasto) * 100);
+        return `
+          <div class="bar-item">
+            <div class="bar-head"><span><strong>${k}</strong></span><strong>${formatoCOP(gM)}</strong></div>
+            <div class="bar-bg"><div class="bar-fg" style="width:${pct}%; background:var(--primary);"></div></div>
+          </div>
+        `;
+      }).join("");
+    }
   }
 
-  mesInput.addEventListener("change", actualizarVistaCompleta);
-
-  window.guardarCupo = () => {
-    const val = Number(document.getElementById("inputCupoInicial").value);
-    if (!val || val <= 0) return alert("Ingresa un cupo válido mayor a 0.");
-    set(ref(db, `meses/${mesInput.value}/cupoInicial`), val);
-    document.getElementById("inputCupoInicial").value = "";
-  };
-
-  window.registrarGasto = () => {
-    const valor = Number(document.getElementById("valor").value);
-    const fechaISO = document.getElementById("fecha").value;
-    if (!valor || valor <= 0 || !fechaISO) return alert("Completa el valor y la fecha.");
-    const [yyyy, mm, dd] = fechaISO.split("-");
-    const deudaId = document.getElementById("deudaSelect").value;
-    const deudaObj = deudaId ? deudasData[deudaId] : null;
-
-    const gasto = {
-      responsable: document.getElementById("responsable").value,
-      valor,
-      fecha: `${dd}/${mm}/${yyyy}`,
-      categoria: document.getElementById("categoria").value,
-      subcategoria: document.getElementById("subcategoria").value,
-      deudaId: deudaId || "",
-      deudaNombre: deudaObj ? deudaObj.nombre : ""
-    };
-
-    push(ref(db, `meses/${mesInput.value}/gastos`), gasto);
-
-    if (deudaId && deudaObj) {
-      const nuevoAbonado = Number(deudaObj.abonado || 0) + valor;
-      set(ref(db, `deudas/${deudaId}/abonado`), nuevoAbonado);
-    }
-
-    document.getElementById("valor").value = "";
-    document.getElementById("deudaSelect").value = "";
-  };
-
-  window.borrarGasto = (id) => {
-    const g = gastosActualesObj[id];
-    if (!g || !confirm("¿Eliminar este gasto?")) return;
-    if (g.deudaId && deudasData[g.deudaId]) {
-      const nuevoAbonado = Math.max(0, Number(deudasData[g.deudaId].abonado || 0) - Number(g.valor || 0));
-      set(ref(db, `deudas/${g.deudaId}/abonado`), nuevoAbonado);
-    }
-    remove(ref(db, `meses/${mesInput.value}/gastos/${id}`));
-  };
+  activarInputsMiles();
 </script>
 </body>
 </html>
