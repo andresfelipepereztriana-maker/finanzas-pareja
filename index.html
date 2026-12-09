@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Finanzas Felipe & Paola</title>
+  <style>
+    :root { --primary: #1e3a8a; --bg: #f3f4f6; --card: #ffffff; --text: #1f2937; --green: #15803d; --red: #b91c1c; }
+    body { font-family: system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); margin: 0; padding: 16px; }
+    .container { max-width: 600px; margin: 0 auto; }
+    .card { background: var(--card); border-radius: 12px; padding: 16px; margin-bottom: 16px; box-shadow: 0 2px 6px rgba(0,0,0,0.08); }
+    h1, h2 { margin-top: 0; color: var(--primary); }
+    .cupo-box { text-align: center; padding: 12px; border-radius: 10px; background: #eff6ff; }
+    .monto-grande { font-size: 2rem; font-weight: bold; margin: 8px 0; }
+    .positivo { color: var(--green); }
+    .negativo { color: var(--red); }
+    label { display: block; font-weight: 600; margin: 10px 0 4px; font-size: 0.9rem; }
+    input, select, button { width: 100%; padding: 10px; border-radius: 8px; border: 1px solid #d1d5db; font-size: 1rem; box-sizing: border-box; }
+    button { background: var(--primary); color: white; font-weight: bold; border: none; margin-top: 14px; cursor: pointer; }
+    button:hover { opacity: 0.92; }
+    .btn-sec { background: #4b5563; margin-top: 8px; font-size: 0.85rem; padding: 8px; }
+    .row { display: flex; gap: 8px; }
+    .row > * { flex: 1; }
+    .gasto-item { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid #e5e7eb; }
+    .badge { font-size: 0.75rem; padding: 2px 8px; border-radius: 99px; background: #e0e7ff; color: var(--primary); font-weight: bold; }
+  </style>
+</head>
+<body>
+<div class="container">
+  <h1>Finanzas Felipe & Paola</h1>
+
+  <!-- Selector de Mes y Cupo -->
+  <div class="card">
+    <div class="row">
+      <div>
+        <label>Mes activo</label>
+        <input type="month" id="mesActual" />
+      </div>
+      <div>
+        <label>Ingreso Base Pareja</label>
+        <input type="text" value="$5.600.000 COP" disabled />
+      </div>
+    </div>
+
+    <div class="cupo-box" style="margin-top: 12px;">
+      <div>Cupo Disponible Restante</div>
+      <div id="cupoRestante" class="monto-grande positivo">$0</div>
+      <small id="detalleCupo">Cupo inicial: $0 | Gastado: $0</small>
+    </div>
+
+    <div class="row" style="margin-top: 10px;">
+      <input type="number" id="inputCupoInicial" placeholder="Ej: 4500000" />
+      <button onclick="guardarCupo()" style="margin-top:0;">Fijar Cupo del Mes</button>
+    </div>
+  </div>
+
+  <!-- Formulario de Registro de Gastos -->
+  <div class="card">
+    <h2>Registrar Gasto</h2>
+    <div class="row">
+      <div>
+        <label>Responsable</label>
+        <select id="responsable">
+          <option value="FELIPE">FELIPE</option>
+          <option value="PAOLA">PAOLA</option>
+        </select>
+      </div>
+      <div>
+        <label>Fecha</label>
+        <input type="date" id="fecha" />
+      </div>
+    </div>
+
+    <label>Valor ($ COP)</label>
+    <input type="number" id="valor" placeholder="Ej: 85000" />
+
+    <label>Categoría</label>
+    <select id="categoria">
+      <option value="CREDITO">CREDITO</option>
+      <option value="APARTAMENTO">APARTAMENTO</option>
+      <option value="PERSONAL">PERSONAL</option>
+    </select>
+
+    <label>Subcategoría</label>
+    <select id="subcategoria"></select>
+
+    <div class="row" style="margin-top: 8px;">
+      <input type="text" id="nuevaSub" placeholder="Nueva subcategoría..." />
+      <button type="button" class="btn-sec" onclick="agregarSubcategoria()" style="margin-top:0;">+ Agregar</button>
+      <button type="button" class="btn-sec" onclick="eliminarSubcategoria()" style="margin-top:0; background:#991b1b;">Eliminar</button>
+    </div>
+
+    <button onclick="registrarGasto()">Guardar Gasto</button>
+  </div>
+
+  <!-- Últimos movimientos en tiempo real -->
+  <div class="card">
+    <h2>Gastos del Mes</h2>
+    <div id="listaGastos">Cargando datos...</div>
+  </div>
+</div>
+
+<!-- Conexión con Firebase Realtime Database -->
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+  import { getDatabase, ref, set, push, onValue, remove } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+
+  // =========================================================
+  // PEGA AQUÍ TU FIREBASE CONFIG (reemplaza este bloque)
+  const firebaseConfig = {
+  apiKey: "AIzaSyCM7Y5nh9p8OBOw7zhA__KahIbK-SYzLXo",
+  authDomain: "finanzas-felipe-paola.firebaseapp.com",
+  databaseURL: "https://finanzas-felipe-paola-default-rtdb.firebaseio.com",
+  projectId: "finanzas-felipe-paola",
+  storageBucket: "finanzas-felipe-paola.firebasestorage.app",
+  messagingSenderId: "328629450097",
+  appId: "1:328629450097:web:c0541873253485831572d0",
+  measurementId: "G-BZMKL39GTX"
+};
+  // =========================================================
+
+  const app = initializeApp(firebaseConfig);
+  const db = getDatabase(app);
+
+  const subcategoriasBase = [
+    "CREDITO HIPOTECARIO FELIPE", "CREDITO HIPOTECARIO PAOLA", "ADMINISTRACIÓN",
+    "ADMINISTRACIÓN EST 70", "LUZ", "AGUA", "GAS", "INTERNET", "CUOTA CANAPRO",
+    "plan CELULAR", "CUOTA MUTUAL", "9 MLL", "6 MLL", "2 MLL", "20 MLL",
+    "PLAN COMPLEMENTARIO", "MERCADO", "ODONTOLOGÍA", "tj ALKOSTO", "Gastos Hormiga"
+  ];
+
+  const formatoCOP = (n) => "$" + Number(n || 0).toLocaleString("es-CO");
+
+  // Inicializar mes y fecha de hoy
+  const hoy = new Date();
+  const mesInput = document.getElementById("mesActual");
+  mesInput.value = hoy.toISOString().slice(0, 7);
+  document.getElementById("fecha").value = hoy.toISOString().slice(0, 10);
+
+  // Sincronizar subcategorías en tiempo real
+  const subRef = ref(db, "config/subcategorias");
+  onValue(subRef, (snapshot) => {
+    let lista = snapshot.val();
+    if (!lista) {
+      set(subRef, subcategoriasBase);
+      lista = subcategoriasBase;
+    }
+    const sel = document.getElementById("subcategoria");
+    sel.innerHTML = lista.map(s => `<option value="${s}">${s}</option>`).join("");
+  });
+
+  window.agregarSubcategoria = () => {
+    const nueva = document.getElementById("nuevaSub").value.trim();
+    if (!nueva) return;
+    const sel = document.getElementById("subcategoria");
+    const actuales = Array.from(sel.options).map(o => o.value);
+    if (!actuales.includes(nueva)) {
+      actuales.push(nueva);
+      set(subRef, actuales);
+    }
+    document.getElementById("nuevaSub").value = "";
+  };
+
+  window.eliminarSubcategoria = () => {
+    const sel = document.getElementById("subcategoria");
+    const elegida = sel.value;
+    if (!elegida || !confirm(`¿Eliminar "${elegida}"?`)) return;
+    const restantes = Array.from(sel.options).map(o => o.value).filter(v => v !== elegida);
+    set(subRef, restantes);
+  };
+
+  // Escuchar datos del mes seleccionado
+  let cupoInicialActual = 0;
+  let totalGastadoActual = 0;
+
+  function actualizarVistaCupo() {
+    const restante = cupoInicialActual - totalGastadoActual;
+    const el = document.getElementById("cupoRestante");
+    el.textContent = formatoCOP(restante);
+    el.className = "monto-grande " + (restante >= 0 ? "positivo" : "negativo");
+    document.getElementById("detalleCupo").textContent =
+      `Cupo inicial: ${formatoCOP(cupoInicialActual)} | Gastado: ${formatoCOP(totalGastadoActual)}`;
+  }
+
+  function cargarMes(mes) {
+    onValue(ref(db, `meses/${mes}/cupoInicial`), (snap) => {
+      cupoInicialActual = Number(snap.val() || 0);
+      actualizarVistaCupo();
+    });
+
+    onValue(ref(db, `meses/${mes}/gastos`), (snap) => {
+      const data = snap.val() || {};
+      const listaEl = document.getElementById("listaGastos");
+      const entries = Object.entries(data).reverse();
+      totalGastadoActual = entries.reduce((acc, [, g]) => acc + Number(g.valor || 0), 0);
+      actualizarVistaCupo();
+
+      if (entries.length === 0) {
+        listaEl.innerHTML = "<p>Aún no hay gastos registrados este mes.</p>";
+        return;
+      }
+      listaEl.innerHTML = entries.map(([id, g]) => `
+        <div class="gasto-item">
+          <div>
+            <strong>${g.subcategoria}</strong> <span class="badge">${g.responsable}</span><br/>
+            <small>${g.fecha} • ${g.categoria}</small>
+          </div>
+          <div style="text-align:right;">
+            <strong>${formatoCOP(g.valor)}</strong><br/>
+            <a href="#" onclick="borrarGasto('${id}'); return false;" style="color:#b91c1c; font-size:0.8rem;">Borrar</a>
+          </div>
+        </div>
+      `).join("");
+    });
+  }
+
+  mesInput.addEventListener("change", () => cargarMes(mesInput.value));
+  cargarMes(mesInput.value);
+
+  window.guardarCupo = () => {
+    const val = Number(document.getElementById("inputCupoInicial").value);
+    if (val <= 0) return alert("Ingresa un valor válido para el cupo.");
+    set(ref(db, `meses/${mesInput.value}/cupoInicial`), val);
+    document.getElementById("inputCupoInicial").value = "";
+  };
+
+  window.registrarGasto = () => {
+    const valor = Number(document.getElementById("valor").value);
+    const fechaISO = document.getElementById("fecha").value;
+    if (!valor || valor <= 0 || !fechaISO) return alert("Completa el valor y la fecha.");
+    const [yyyy, mm, dd] = fechaISO.split("-");
+    const gasto = {
+      responsable: document.getElementById("responsable").value,
+      valor,
+      fecha: `${dd}/${mm}/${yyyy}`,
+      categoria: document.getElementById("categoria").value,
+      subcategoria: document.getElementById("subcategoria").value
+    };
+    push(ref(db, `meses/${mesInput.value}/gastos`), gasto);
+    document.getElementById("valor").value = "";
+  };
+
+  window.borrarGasto = (id) => {
+    if (confirm("¿Eliminar este gasto?")) {
+      remove(ref(db, `meses/${mesInput.value}/gastos/${id}`));
+    }
+  };
+</script>
+</body>
+</html>
